@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PizzaDay</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="js.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1 class="header-text" id="logo-title">PizzaDay</h1>
+      <img
+        src="https://png.pngtree.com/png-vector/20250124/ourmid/pngtree-mouth-watering-pepperoni-pizza-slice-png-image_15317290.png"
+        alt="Logo"
+        class="imgheader"
+      />
+      <div class="all-a">
+        <a href="#pizza"><p>Піцца</p></a>
+        <a href="#drinks"><p>Напої</p></a>
+        <p class="header-phone">+380 (66) 973 97 99</p>
+        <button id="btn-admin-view" style="font-size:16px; padding:5px 10px; cursor:pointer; background:yellow; border:none; border-radius:5px;">Адмінка</button>
+        
+        <div class="cart-container" style="display: flex; align-items: center; position: relative;">
+          <img
+            src="/free-icon-shopping-cart-3737372.png"
+            alt="Cart"
+            class="imgpng"
+            id="cart-icon" 
+          />
+          <span class="cart-count">0</span>
+        </div>
+      </div>
+    </header>
+    
+    <main id="main-content">
+      <div class="pizza" id="pizza">
+        <div class="divpizza">
+          <h3 class="name">🍕 Пепероні</h3>
+          <img src="https://www.pngall.com/wp-content/uploads/4/Pepperoni-Dominos-Pizza-PNG-HD-Image.png" alt="Пепероні" class="pizzaimg" />
+          <p><b>Основа:</b> томатний соус, сир моцарела.<br /><b>Головний інгредієнт:</b> гостра ковбаса пепероні (салямі).</p>
+          <div class="prize">
+            <p>200грн</p>
+            <button class="addbutton" data-type="pizza" data-name="🍕 Пепероні" data-price="200" data-img="https://www.pngall.com/wp-content/uploads/4/Pepperoni-Dominos-Pizza-PNG-HD-Image.png" data-descr="томатний соус, сир моцарела, гостра ковбаса пепероні.">+</button>
+          </div>
+        </div>
+
+        <div class="divpizza">
+          <h3 class="name">🧀 Чотири сири</h3>
+          <img src="https://www.panpizza.in.ua/wp-content/uploads/2024/07/4-%D1%81%D0%B8%D1%80%D0%B8.png" alt="Чотири сири" class="pizzaimg" />
+          <p><b>Основа:</b> вершковий соус, оливкова олія.<br /><b>Сири:</b> моцарела, горгонзола, пармезан, чеддер.</p>
+          <div class="prize">
+            <p>200грн</p>
+            <button class="addbutton" data-type="pizza" data-name="🧀 Чотири сири" data-price="200" data-img="https://www.panpizza.in.ua/wp-content/uploads/2024/07/4-%D1%81%D0%B8%D1%80%D0%B8.png" data-descr="вершковий соус, оливкова олія, сири моцарела, горгонзола, пармезан, чеддер.">+</button>
+          </div>
+        </div>
+
+        <div class="divpizza">
+          <h3 class="name">🍅 Маргарита</h3>
+          <img src="https://img.pikbest.com/png-images/20241111/margherita-pizza-isolated-on-transparent-background-high-res_11078217.png!w700wp" alt="Маргарита" class="pizzaimg" />
+          <p><b>Основа:</b> томатний соус, моцарела.<br /><b>Начинка:</b> свіжі томати, листя базиліку та оливкова олія.</p>
+          <div class="prize">
+            <p>200грн</p>
+            <button class="addbutton" data-type="pizza" data-name="🍅 Маргарита" data-price="200" data-img="https://img.pikbest.com/png-images/20241111/margherita-pizza-isolated-on-transparent-background-high-res_11078217.png!w700wp" data-descr="томатний соус, багато сиру моцарела, свіжі томати, свіжий базилік.">+</button>
+          </div>
+        </div>
+
+        <div class="divpizza">
+          <h3 class="name">🍖 М'ясна</h3>
+          <img src="https://toretto.com.ua/wp-content/uploads/2020/01/myasna-1.png" alt="М'ясна" class="pizzaimg" />
+          <p><b>Основа:</b> томатний соус, моцарела.<br /><b>Начинка:</b> асорті з бекону, ковбасок, шинки та курки.</p>
+          <div class="prize">
+            <p>200грн</p>
+            <button class="addbutton" data-type="pizza" data-name="🍖 М'ясна" data-price="200" data-img="https://toretto.com.ua/wp-content/uploads/2020/01/myasna-1.png" data-descr="томатний соус, моцарела, асорті з бекону, мисливських ковбасок, шинки та курки.">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="drinks" id="drinks">
+        <div class="divdrink">
+          <h3 class="name">Cola</h3>
+          <img src="https://camperdowncellars.com.au/cdn/shop/files/034691_clipped_rev_1_e95951ec-c05b-4291-a5f8-ecef69336631_1320x.png?v=1722830214" alt="Cola" class="drinkimg" />
+          <p><b>375ml</b></p>
+          <div class="prized">
+            <p>60грн</p>
+            <button class="addbuttond" data-type="drink" data-name="Cola" data-price="60" data-size="375ml" data-img="https://camperdowncellars.com.au/cdn/shop/files/034691_clipped_rev_1_e95951ec-c05b-4291-a5f8-ecef69336631_1320x.png?v=1722830214" data-descr="Охолоджуюча класична Coca-Cola. Об'єм: 375ml.">+</button>
+          </div>
+        </div>
+        
+        <div class="divdrink">
+          <h3 class="name">Fanta</h3>
+          <img src="https://camperdowncellars.com.au/cdn/shop/products/394-1-1-1_clipped_rev_2_616x.png?v=1662003985" alt="Fanta" class="drinkimg" />
+          <p><b>375ml</b></p>
+          <div class="prized">
+            <p>60грн</p>
+            <button class="addbuttond" data-type="drink" data-name="Fanta" data-price="60" data-size="375ml" data-img="https://camperdowncellars.com.au/cdn/shop/products/394-1-1-1_clipped_rev_2_616x.png?v=1662003985" data-descr="Яскравий та насичений апельсиновий смак. Об'єм: 375ml.">+</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <section id="admin-section" style="display:none; padding:40px;">
+      <h2 style="font-size:32px; margin-bottom:20px; text-align:center;">📋 Панель замовлень (Адмінка)</h2>
+      <button id="btn-back-to-shop" style="padding:10px 20px; font-size:18px; margin-bottom:20px; cursor:pointer;">Назад до магазину</button>
+      <div id="orders-container">
+        <p style="text-align:center; color:#666;">Завантаження замовлень...</p>
+      </div>
+    </section>
+
+    <div class="modal-backdrop" id="product-backdrop">
+      <div class="panel">
+        <h1 class="panel-title">Назва</h1> 
+        <img src="" alt="Товар" class="panel-img" /> 
+        <p class="panelp"></p>
+        <div class="pizza-sizes">
+          <button class="size-option">30cm</button>
+          <button class="size-option">40cm</button>
+          <button class="size-option">50cm</button>
+        </div>
+        <button class="addpanel">Додати в кошик</button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="cart-backdrop">
+      <div class="cart-modal-content">
+        <h2>🛒 Ваш кошик</h2>
+        <div class="cart-items-list"></div>
+        <div class="cart-total">
+          <h3>Разом: <span id="total-sum">0</span> грн</h3>
+        </div>
+        <div class="cart-modal-buttons">
+          <button class="btn-checkout">Перейти до оплати</button>
+          <button class="btn-close-cart">Продовжити покупки</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="payment-backdrop">
+      <div class="payment-modal-content">
+        <h2>💳 Оплата карткою</h2>
+        <p class="pay-amount-text">Сума до сплати: <b id="pay-sum">0</b> грн</p>
+        
+        <div class="card-visual" id="card-visual-block">
+          <div class="card-front">
+            <div class="card-chip"></div>
+            <div class="card-number-display" id="v-number">•••• •••• •••• ••••</div>
+            <div class="card-bottom">
+              <div class="card-holder-display" id="v-holder">ІМ'Я ВЛАСНИКА</div>
+              <div class="card-expiry-display" id="v-expiry">MM/YY</div>
+            </div>
+          </div>
+          <div class="card-back">
+            <div class="card-magnetic-strip"></div>
+            <div class="card-signature">
+              <div class="card-cvv-display" id="v-cvv">•••</div>
+            </div>
+          </div>
+        </div>
+
+        <form id="payment-form" onsubmit="return false;">
+          <div class="form-group">
+            <label>Номер картки</label>
+            <input type="text" id="card-number" placeholder="4444 4444 4444 4444" maxlength="19" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Термін дії</label>
+              <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" required>
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" id="card-cvv" placeholder="123" maxlength="3" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Ім'я власника картки</label>
+            <input type="text" id="card-holder" placeholder="DANILO IVANOV" required style="text-transform: uppercase;">
+          </div>
+          <button type="submit" class="btn-pay-submit">Оплатити замовлення</button>
+        </form>
+        <button class="btn-close-payment">Скасувати</button>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,324 @@
+* {
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: red;
+  color: rgb(238, 255, 0);
+  padding: 10px 20px;
+}
+
+.header-text { font-size: 45px; cursor: pointer; }
+.imgheader { width: 100px; height: 100px; }
+.header-phone { font-size: 35px; }
+
+.all-a {
+  margin-left: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-size: 25px;
+  gap: 25px;
+}
+.all-a a { color: yellow; }
+
+.pizza, .drinks {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: 40px;
+  justify-content: center;
+}
+
+.divpizza, .divdrink {
+  width: 280px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  gap: 15px;
+}
+
+.divpizza img, .divdrink img {
+  width: auto; max-width: 100%; height: 180px; object-fit: contain; margin: 0 auto;
+}
+
+.prize, .prized {
+  display: flex; justify-content: space-between; align-items: center; margin-top: auto;
+}
+.prize p, .prized p { font-size: 24px; font-weight: bold; }
+
+.addbutton, .addbuttond {
+  color: black; background-color: yellow; border-radius: 10px; width: 45px; height: 45px;
+  border: none; font-size: 20px; font-weight: bold; cursor: pointer;
+}
+
+.imgpng:hover { background-color: yellow; transition: 0.3s; border-radius: 10px; padding: 5px; cursor: pointer; }
+.cart-count {
+  position: absolute; top: -5px; right: -10px; background-color: rgb(0, 218, 0);
+  color: white; font-size: 16px; font-weight: bold; border-radius: 50%; width: 25px; height: 25px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* МОДАЛКИ ФОН */
+.modal-backdrop {
+  display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); z-index: 20000; justify-content: center; align-items: center;
+  padding: 10px; /* Відступ, щоб модалка на мобілці не липла до країв екрана */
+}
+
+.panel {
+  padding: 25px; width: 420px; background-color: white; border-radius: 15px;
+  animation: rainbowShadow 6s infinite linear; display: flex; flex-direction: column; align-items: center; gap: 15px;
+}
+
+@keyframes rainbowShadow {
+  0% { box-shadow: 0 0 20px #ff0055; }
+  50% { box-shadow: 0 0 20px #00ffcc; }
+  100% { box-shadow: 0 0 20px #ff0055; }
+}
+
+.panel-img { width: 160px; height: 160px; object-fit: contain; }
+.pizza-sizes { display: flex; gap: 10px; }
+.size-option { border: 2px solid #ccc; padding: 10px 20px; border-radius: 8px; cursor: pointer; background: #fff; }
+.active { background-color: yellow !important; }
+
+.addpanel, .btn-checkout, .btn-pay-submit {
+  width: 100%; padding: 12px; font-size: 20px; font-weight: bold; border-radius: 10px; border: none; background: yellow; cursor: pointer;
+}
+
+.cart-modal-content, .payment-modal-content {
+  background-color: white; padding: 25px; border-radius: 15px; width: 460px; max-height: 90vh; display: flex; flex-direction: column; gap: 15px; overflow-y: auto;
+}
+
+/* КНОПКА ВИДАЛЕННЯ З КОШИКА */
+.cart-item-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #ddd; }
+.btn-delete-item { background: #ff4d4d; color: white; border: none; padding: 4px 8px; border-radius: 5px; cursor: pointer; font-size: 14px; margin-left: 10px; }
+.btn-delete-item:hover { background: #cc0000; }
+
+/* СТИЛІ ВІЗУАЛЬНОЇ КАРТКИ */
+.card-visual {
+  width: 100%; height: 180px; perspective: 1000px; position: relative; margin-bottom: 15px;
+}
+.card-front, .card-back {
+  width: 100%; height: 100%; border-radius: 12px; padding: 20px; position: absolute;
+  backface-visibility: hidden; transition: transform 0.6s; color: white;
+  background: linear-gradient(135deg, #1f1c2c, #928dab); box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.card-back { transform: rotateY(180deg); background: linear-gradient(135deg, #2c3e50, #000000); }
+.card-visual.flipped .card-front { transform: rotateY(180deg); }
+.card-visual.flipped .card-back { transform: rotateY(360deg); }
+
+.card-chip { width: 40px; height: 30px; background: #eed57c; border-radius: 5px; margin-bottom: 20px; }
+.card-number-display { font-size: 22px; letter-spacing: 2px; margin-bottom: 20px; text-shadow: 1px 1px 2px #000; }
+.card-bottom { display: flex; justify-content: space-between; font-size: 14px; text-transform: uppercase; }
+.card-magnetic-strip { background: #111; height: 40px; width: 100%; margin-left: -20px; width: calc(100% + 40px); margin-top: 10px; }
+.card-signature { background: #ddd; height: 35px; width: 80%; margin-top: 20px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; color: #333; font-style: italic; font-weight: bold; }
+
+/* ФОРМА */
+.form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+.form-group input { padding: 10px; font-size: 16px; border: 2px solid #ccc; border-radius: 6px; }
+.form-row { display: flex; gap: 10px; }
+.form-row .form-group { flex: 1; }
+.btn-checkout { background-color: #28a745; color: white; }
+.btn-close-cart, .btn-close-payment { background: #e0e0e0; border: none; padding: 8px; border-radius: 5px; cursor: pointer; }
+
+/* АДМІНКА ТАБЛИЦЯ */
+.admin-order-box { border: 2px solid red; background: #fffdfd; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+
+
+/* ==========================================================
+   ⚡ НАДПОТУЖНА ОПТИМІЗАЦІЯ ДЛЯ ТЕЛЕФОНІВ (Мобільна адаптивність)
+   ========================================================== */
+@media (max-width: 768px) {
+  
+  /* 1. Адаптуємо шапку: переводимо в стовпчик, вирівнюємо контент */
+  header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+    padding: 15px 10px;
+  }
+
+  .header-text {
+    font-size: 36px; /* Трохи менший шрифт назви, щоб не злітав */
+  }
+
+  .imgheader {
+    width: 80px;
+    height: 80px;
+  }
+
+  .all-a {
+    margin-left: 0;
+    flex-direction: column;
+    width: 100%;
+    gap: 15px;
+    font-size: 22px;
+  }
+
+  .header-phone {
+    font-size: 24px !important; /* Робимо великий номер телефону компактним */
+    margin: 5px 0;
+  }
+
+  /* 2. Картки піци та напоїв стають ідеально рівно по центру мобілки */
+  .pizza, .drinks {
+    padding: 20px 10px;
+    gap: 25px;
+    width: 100%;
+  }
+
+  .divpizza, .divdrink {
+    width: 100%; 
+    max-width: 340px; /* Ідеальна ширина для будь-якого екрана смартфона */
+    margin: 0 auto;  /* Центрування всередині контейнера */
+  }
+
+  /* 3. Оптимізуємо всі випадаючі вікна (Модалки) */
+  .panel, .cart-modal-content, .payment-modal-content {
+    width: 100%;
+    max-width: 380px; /* Щоб вікно не розпирало екран */
+    padding: 15px;
+    box-sizing: border-box;
+  }
+
+  /* Зменшуємо візуальну картку банку, щоб вона поміщалася на малих дисплеях */
+  .card-visual {
+    height: 150px; /* Робимо карту трохи нижчою */
+  }
+  
+  .card-number-display {
+    font-size: 17px; /* Зменшуємо шрифт цифр на картці, щоб вони не вилазили за край */
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  
+  .card-chip {
+    width: 32px;
+    height: 24px;
+    margin-bottom: 12px;
+  }
+
+  .card-bottom {
+    font-size: 11px;
+  }
+
+  /* Поля вводу форми на мобілці робимо трішки компактнішими */
+  .form-group input {
+    padding: 8px;
+    font-size: 15px;
+  }
+
+  /* Кнопки вибору розміру піци стають компактнішими */
+  .size-option {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+}
+/* --- Знайди у верхній частині style.css і заміни стилі для кошика --- */
+.imgpng {
+  width: 40px;        /* Строго фіксуємо ширину кошика */
+  height: 40px;       /* Строго фіксуємо висоту */
+  object-fit: contain;
+}
+
+.imgpng:hover { 
+  background-color: yellow; 
+  transition: 0.3s; 
+  border-radius: 10px; 
+  padding: 5px; 
+  cursor: pointer; 
+}
+
+/* ==========================================================
+   ⚡ ОНОВЛЕНА МОБІЛЬНА ВЕРСТКА (Для екранів телефонів)
+   ========================================================== */
+@media (max-width: 768px) {
+  
+  header {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 10px;
+    width: 100%;
+  }
+
+  .header-text {
+    font-size: 28px; /* Зменшуємо назву PizzaDay, щоб акуратно сиділа */
+  }
+
+  .imgheader {
+    width: 60px; /* Зменшуємо логотипчик піци */
+    height: 60px;
+  }
+
+  /* Перетворюємо меню на компактну лінію */
+  .all-a {
+    margin-left: 0;
+    flex-direction: row;  /* Ставимо елементи в рядок, а не в стовпчик! */
+    flex-wrap: wrap;      /* Якщо не влазять — перенесуться */
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 15px;
+    font-size: 18px;      /* Робимо текст меню акуратним */
+  }
+
+  .header-phone {
+    font-size: 18px !important; /* Телефон більше не розриває екран */
+    width: 100%;               /* Виносимо телефон на окремий рядок по центру */
+    text-align: center;
+    margin: 5px 0;
+  }
+
+  #btn-admin-view {
+    font-size: 14px !important;
+    padding: 4px 8px !important;
+  }
+
+  /* Фіксуємо кошик на мобілці, щоб він не злітав */
+  .cart-container {
+    margin-top: 5px;
+  }
+
+  .imgpng {
+    width: 35px; /* На мобілці кошик буде трішки компактнішим */
+    height: 35px;
+  }
+
+  .cart-count {
+    font-size: 12px;
+    width: 20px;
+    height: 20px;
+    top: -8px;
+    right: -8px;
+  }
+
+  /* --- Картки товарів та модалки --- */
+  .pizza, .drinks {
+    padding: 15px 10px;
+    gap: 20px;
+  }
+
+  .divpizza, .divdrink {
+    width: 90%;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .panel, .cart-modal-content, .payment-modal-content {
+    width: 95%;
+    padding: 15px;
+  }
+}
